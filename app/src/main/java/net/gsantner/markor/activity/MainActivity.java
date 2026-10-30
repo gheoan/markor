@@ -98,6 +98,7 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
 
         // Setup viewpager
         _viewPager.setAdapter(new SectionsPagerAdapter(getSupportFragmentManager()));
+        // NOTE(gheoan): changing the limit to 1 results in sporadic crashes
         _viewPager.setOffscreenPageLimit(4);
         _bottomNav.setOnItemSelectedListener((item) -> {
             _viewPager.setCurrentItem(tabIdToPos(item.getItemId()));
