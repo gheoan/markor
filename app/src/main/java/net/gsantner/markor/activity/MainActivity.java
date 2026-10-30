@@ -310,9 +310,9 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     public int tabIdToPos(final int id) {
-        if (id == R.id.nav_notebook) return 0;
+        if (id == R.id.nav_notebook) return 2;
         if (id == R.id.nav_todo) return 1;
-        if (id == R.id.nav_quicknote) return 2;
+        if (id == R.id.nav_quicknote) return 0;
         if (id == R.id.nav_more) return 3;
         return 0;
     }
@@ -326,17 +326,17 @@ public class MainActivity extends MarkorBaseActivity implements GsFileBrowserFra
     }
 
     public String getPosTitle(final int pos) {
-        if (pos == 0) return getFileBrowserTitle();
+        if (pos == 2) return getFileBrowserTitle();
         if (pos == 1) return getString(R.string.todo);
-        if (pos == 2) return getString(R.string.quicknote);
+        if (pos == 0) return getString(R.string.quicknote);
         if (pos == 3) return getString(R.string.more);
         return "";
     }
 
     public GsFragmentBase<?, ?> getPosFragment(final int pos) {
-        if (pos == 0) return _notebook;
+        if (pos == 2) return _notebook;
         if (pos == 1) return _todo;
-        if (pos == 2) return _quicknote;
+        if (pos == 0) return _quicknote;
         if (pos == 3) return _more;
         return null;
     }

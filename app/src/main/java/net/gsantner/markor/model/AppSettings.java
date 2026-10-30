@@ -716,6 +716,10 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
 
     public @IdRes
     int getAppStartupTab() {
+        return R.id.nav_quicknote;
+	
+	// NOTE(gheoan): the switch is not working after I changed tab order
+	/* 
         int i = getIntOfStringPref(R.string.pref_key__app_start_tab_v2, R.id.nav_notebook);
         switch (i) {
             case 1:
@@ -724,6 +728,7 @@ public class AppSettings extends GsSharedPreferencesPropertyBackend {
                 return R.id.nav_quicknote;
         }
         return R.id.nav_notebook;
+	*/
     }
 
     public boolean isSwipeToChangeMode() {

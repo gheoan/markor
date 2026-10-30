@@ -12,9 +12,9 @@
     tools:context="net.gsantner.markor.activity.MainActivity">
 
     <item
-        android:id="@+id/nav_notebook"
-        android:icon="@drawable/ic_folder_white_24dp"
-        android:title="@string/files" />
+        android:id="@+id/nav_quicknote"
+        android:icon="@drawable/ic_lightning_black_24dp"
+        android:title="@string/quicknote" />
 
     <item
         android:id="@+id/nav_todo"
@@ -22,9 +22,9 @@
         android:title="@string/todo" />
 
     <item
-        android:id="@+id/nav_quicknote"
-        android:icon="@drawable/ic_lightning_black_24dp"
-        android:title="@string/quicknote" />
+        android:id="@+id/nav_notebook"
+        android:icon="@drawable/ic_folder_white_24dp"
+        android:title="@string/files" />
 
     <item
         android:id="@+id/nav_more"
