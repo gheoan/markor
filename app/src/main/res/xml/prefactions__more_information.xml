@@ -63,20 +63,9 @@
             android:key="@string/pref_key__more_info__join_community"
             android:title="@string/join_community" />
 
-        <Preference
-            android:icon="@drawable/ic_info_black_24dp"
-            android:key="@string/pref_key__more_info__contributors_public_info"
-            android:summary="@string/contributors_public_add_yourself_description"
-            android:title="@string/contributors" />
-
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/licenses">
-        <Preference
-            android:icon="@drawable/ic_copyright_black_24dp"
-            android:key="@string/pref_key__more_info__project_license"
-            android:title="@string/project_license" />
-
         <Preference
             android:icon="@drawable/ic_copyright_black_24dp"
             android:key="@string/pref_key__more_info__open_source_licenses"

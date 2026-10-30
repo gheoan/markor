@@ -94,24 +94,10 @@ public class MoreInfoFragment extends GsPreferenceFragmentBase<AppSettings> {
                     _cu.openWebpageInExternalBrowser(getContext(), getString(R.string.app_source_code_url));
                     return true;
                 }
-                case R.string.pref_key__more_info__project_license: {
-                    _cu.showDialogWithRawFileInWebView(getActivity(), "license.txt", R.string.project_license);
-                    return true;
-                }
                 case R.string.pref_key__more_info__open_source_licenses: {
                     try {
                         _cu.showDialogWithHtmlTextView(getActivity(), R.string.licenses, new GsSimpleMarkdownParser().parse(
                                 getResources().openRawResource(R.raw.licenses_3rd_party),
-                                "", GsSimpleMarkdownParser.FILTER_ANDROID_TEXTVIEW).getHtml());
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                    return true;
-                }
-                case R.string.pref_key__more_info__contributors_public_info: {
-                    try {
-                        _cu.showDialogWithHtmlTextView(getActivity(), R.string.contributors, new GsSimpleMarkdownParser().parse(
-                                getResources().openRawResource(R.raw.contributors),
                                 "", GsSimpleMarkdownParser.FILTER_ANDROID_TEXTVIEW).getHtml());
                     } catch (IOException e) {
                         e.printStackTrace();
@@ -142,8 +128,6 @@ public class MoreInfoFragment extends GsPreferenceFragmentBase<AppSettings> {
         Locale locale = Locale.getDefault();
         String tmp;
         Preference pref;
-        updateSummary(R.string.pref_key__more_info__project_license, getString(R.string.app_license_name));
-
         // Basic app info
         if ((pref = findPreference(R.string.pref_key__more_info__app)) != null && pref.getSummary() == null) {
             pref.setIcon(R.drawable.ic_launcher);
