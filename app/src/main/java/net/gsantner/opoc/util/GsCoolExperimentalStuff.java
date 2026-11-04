@@ -12,7 +12,6 @@ package net.gsantner.opoc.util;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -22,53 +21,11 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import com.github.mertakdut.BookSection;
-import com.github.mertakdut.Reader;
-import com.github.mertakdut.exception.OutOfPagesException;
-import com.github.mertakdut.exception.ReadingException;
-
-import java.io.File;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicReference;
 
 // Just some experimental code
 public class GsCoolExperimentalStuff {
-
-    public static String convertEpubToText(final File filepath, final String translatedStringForPage) {
-        //final String filepath = new File("/sdcard/epub.epub");
-        final StringBuilder sb = new StringBuilder();
-        final Reader reader = new Reader();
-        reader.setMaxContentPerSection(1000);
-        reader.setIsIncludingTextContent(true);
-        try {
-            reader.setFullContent(filepath.getAbsolutePath());
-        } catch (Exception e) {
-            return "";
-        }
-        int pageIndex = 0;
-        for (boolean hasMoreContent = true; hasMoreContent; ) {
-            BookSection bookSection = null;
-            try {
-                bookSection = reader.readSection(pageIndex);
-            } catch (ReadingException e) {
-                hasMoreContent = false;
-            } catch (OutOfPagesException e) {
-                hasMoreContent = false;
-            }
-            pageIndex++;
-            if (bookSection != null) {
-                String pageLabel = bookSection.getLabel();
-                pageLabel = "\n\n## " + ((!TextUtils.isEmpty(pageLabel) && !pageLabel.equals("null")) ? pageLabel : (translatedStringForPage + (pageIndex + 1))) + "\n\n";
-                String pageText = bookSection.getSectionTextContent();
-                if (pageText.length() > 300) {
-                    sb.append(pageLabel);
-                }
-                sb.append(pageText);
-            }
-        }
-        return sb.toString().replace("&nbsp;", " ").replaceAll("[ ]{4,}", "    ").replace("    ", "  \n\n");
-    }
-
 
     public static void showSpeedReadDialog(final Activity activity, final String text) {
         ////////////////////////////////////

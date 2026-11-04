@@ -140,7 +140,6 @@ dependencies {
 
 
     // UI libs
-    implementation 'com.github.mertakdut:EpubParser:1.0.95'
     implementation 'com.github.martin-stone:hsv-alpha-color-picker-android:3.1.0'
 
     // Tool libraries
